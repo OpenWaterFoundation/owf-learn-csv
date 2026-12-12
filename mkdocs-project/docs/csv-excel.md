@@ -65,3 +65,16 @@ the cell must be formatted as text.
 However, this must be done by formatting the cell as text first.
 Entering the number in the cell, changing the format to text, and then trying to change the text, will not work
 (see:  [Microsoft answers](https://answers.microsoft.com/en-us/office/forum/office_2010-excel/a-number-formatted-as-text-is-really-a-number/085bb189-342b-4eed-bc33-2f149c6db244)).
+
+### Check identifiers after export ###
+
+Store identifiers such as `001` as text when the leading zeroes are part of the identifier.
+A custom number format such as `000` makes the number `1` look like `001` while preserving its numeric value.
+The [three-row example workbook](https://spreadsheettoapp.ai/examples/xlsx-identifier-display-check.xlsx) contains
+text `001` and numeric `1` with that format in adjacent cells.
+Both display as `001`, so a preview can hide the difference.
+
+After saving the worksheet as CSV, open the CSV in a plain-text editor to avoid another round of Excel type inference.
+Compare the identifier field against the expected strings for each row.
+If the first two rows should contain distinct identifiers, check that the export has not written `001` for both.
+CSV carries no Excel cell formats, so another reader only sees the characters written to the field.
